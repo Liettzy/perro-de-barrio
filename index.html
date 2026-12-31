@@ -11,12 +11,12 @@
   <link rel="apple-touch-icon" href="img/icono-180.png">
 
   <!-- Lo que se ve al compartir el enlace por WhatsApp.
-       Cuando tengas tu dominio, pon la dirección completa en og:image:
-       https://tudominio.com/img/compartir.jpg -->
+       Si cambias de dirección, cámbiala también en estas dos líneas. -->
+  <meta property="og:url" content="https://liettzy.github.io/perro-de-barrio/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Perro de Barrio: entra embarrado, sale fresco">
   <meta property="og:description" content="Grooming canino en Lima Norte. Mira precios y arma tu cita.">
-  <meta property="og:image" content="img/compartir.jpg">
+  <meta property="og:image" content="https://liettzy.github.io/perro-de-barrio/img/compartir.jpg">
 
   <!-- Tipografías de Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -904,9 +904,7 @@
       mask: var(--caja-alta) center / 100% 100% no-repeat;
     }
 
-    /* Etiquetas y papeles manoseados */
-    .etiqueta { background-image: var(--rayones-suave); background-size: 300px; }
-    .lado { background-image: var(--rayones-suave); background-size: 260px; background-position: 90px 30px; }
+    /* Papeles manoseados (las etiquetas de los casetes van limpias) */
     .stickers li, .paso {
       border: 0;
       padding: 18px;
@@ -1239,7 +1237,8 @@
         { lado: "A", nombre: "Baño y corte",      minutos: 120, precios: { S: 55, M: 70, L: 95, XL: 120 } },
         { lado: "A", nombre: "Deslanado",         minutos: 90,  precios: { S: 50, M: 65, L: 85, XL: 110 } },
         { lado: "B", nombre: "Corte de uñas",     minutos: 15,  precios: 15 },
-        { lado: "B", nombre: "Limpieza de oídos", minutos: 15,  precios: 15 }
+        { lado: "B", nombre: "Limpieza de oídos", minutos: 15,  precios: 15 },
+        { lado: "B", nombre: "Baño de microburbujas", minutos: 20, precios: 25, nota: "se suma a tu baño" }
       ],
       incluye: [
         { titulo: "Shampoo para su pelo", detalle: "Corto, largo, rizado o de piel sensible." },
@@ -1374,7 +1373,7 @@
         const info = crear("div");
         info.append(
           crear("span", "pista-nombre", servicio.nombre),
-          crear("span", "pista-tiempo", `${servicio.minutos} min`)
+          crear("span", "pista-tiempo", `${servicio.minutos} min${servicio.nota ? ", " + servicio.nota : ""}`)
         );
         const precio = crear("span", "precio");
         precio.dataset.servicio = indice;
